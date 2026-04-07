@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arze Auto — Customer Hub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: #1a1a1a;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+
+  .logo span { color: #e05a28; }
+
+  .topbar-right {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 12px;
+    border: 1px solid #eee;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .stat-val {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 12px;
+  }
+
+  .customer-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+  }
+
+  .customer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .customer-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+
+  .customer-vehicle {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-due { background: #fde8e8; color: #c0392b; }
+  .badge-soon { background: #fef3e2; color: #b7640a; }
+  .badge-ok { background: #e3f5ec; color: #1a7d45; }
+  .badge-review { background: #e8f0fe; color: #1a56c4; }
+  .badge-scheduled { background: #f0f0f0; color: #555; }
+
+  .customer-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .detail-item {
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .detail-item span {
+    color: #555;
+    font-weight: 500;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+  }
+
+  .btn {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn.primary {
+    background: #1a1a1a;
+    color: #fff;
+    border-color: #1a1a1a;
+  }
+
+  .btn.primary:active { background: #333; }
+
+  .msg-preview {
+    background: #f9f8f5;
+    border-left: 3px solid #e05a28;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-top: 12px;
+    animation: slideIn 0.2s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e05a28;
+    margin-bottom: 8px;
+  }
+
+  .msg-text {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+
+  .msg-meta {
+    font-size: 11px;
+    color: #aaa;
+    font-style: italic;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e8e6e0;
+    margin: 24px 0;
+  }
+
+  .campaign-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+  }
+
+  .campaign-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .campaign-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+
+  .campaign-sub {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 32px;
+    line-height: 1.6;
+  }
+
+  .footer-note a {
+    color: #e05a28;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Arze <span>Auto</span> — customer hub</div>
+  <div class="topbar-right">2596 King St E, Hamilton</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid" style="margin-top: 20px;">
+    <div class="stat-card">
+      <div class="stat-label">Customers</div>
+      <div class="stat-val">847</div>
+      <div class="stat-sub">active records</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Due this month</div>
+      <div class="stat-val">23</div>
+      <div class="stat-sub">for service</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Reviews sent</div>
+      <div class="stat-val">12</div>
+      <div class="stat-sub">this week</div>
+    </div>
+  </div>
+
+  <div class="section-label">Needs attention today</div>
+
+  <div class="customer-card">
+    <div class="customer-top">
+      <div>
+        <div class="customer-name">Maria Santos</div>
+        <div class="customer-vehicle">2019 Honda Civic — BKTR 291</div>
+      </div>
+      <span class="badge badge-due">Overdue</span>
+    </div>
+    <div class="customer-details">
+      <div class="detail-item">Last in: <span>Oct 14, 2025</span></div>
+      <div class="detail-item">Service: <span>Oil change</span></div>
+      <div class="detail-item">Est. km: <span>82,400</span></div>
+    </div>
+    <div class="action-row">
+      <button class="btn primary" onclick="showMsg('maria')">Send reminder</button>
+      <button class="btn">View history</button>
+      <button class="btn">Book appointment</button>
+    </div>
+    <div id="msg-maria"></div>
+  </div>
+
+  <div class="customer-card">
+    <div class="customer-top">
+      <div>
+        <div class="customer-name">Dave Kowalski</div>
+        <div class="customer-vehicle">2021 Toyota RAV4 — LMNT 047</div>
+      </div>
+      <span class="badge badge-soon">Due soon</span>
+    </div>
+    <div class="customer-details">
+      <div class="detail-item">Last in: <span>Jan 22, 2026</span></div>
+      <div class="detail-item">Service: <span>Winter tires</span></div>
+      <div class="detail-item">Note: <span>Summer tires stored</span></div>
+    </div>
+    <div class="action-row">
+      <button class="btn primary" onclick="showMsg('dave')">Send tire swap reminder</button>
+      <button class="btn">View history</button>
+    </div>
+    <div id="msg-dave"></div>
+  </div>
+
+  <div class="customer-card">
+    <div class="customer-top">
+      <div>
+        <div class="customer-name">Priya Nair</div>
+        <div class="customer-vehicle">2018 Mercedes C300 — XPRT 882</div>
+      </div>
+      <span class="badge badge-review">Review request</span>
+    </div>
+    <div class="customer-details">
+      <div class="detail-item">Serviced: <span>Apr 5, 2026</span></div>
+      <div class="detail-item">Service: <span>Brake job + oil</span></div>
+      <div class="detail-item">Status: <span>Completed</span></div>
+    </div>
+    <div class="action-row">
+      <button class="btn primary" onclick="showMsg('priya')">Send review request</button>
+      <button class="btn">View history</button>
+    </div>
+    <div id="msg-priya"></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">Upcoming — seasonal campaigns</div>
+
+  <div class="campaign-card">
+    <div class="campaign-top">
+      <div>
+        <div class="campaign-name">Summer tire swap — May campaign</div>
+        <div class="campaign-sub">41 customers with winter tires stored at Arze</div>
+      </div>
+      <span class="badge badge-scheduled">Scheduled</span>
+    </div>
+    <div class="customer-details">
+      <div class="detail-item">Sends: <span>May 1, 2026</span></div>
+      <div class="detail-item">Channel: <span>SMS + email</span></div>
+      <div class="detail-item">Est. bookings: <span>18–24</span></div>
+    </div>
+    <div class="action-row">
+      <button class="btn primary" onclick="showMsg('campaign')">Preview message</button>
+      <button class="btn">Edit send date</button>
+    </div>
+    <div id="msg-campaign"></div>
+  </div>
+
+  <div class="campaign-card">
+    <div class="campaign-top">
+      <div>
+        <div class="campaign-name">Fall oil change push — September</div>
+        <div class="campaign-sub">Customers not seen in 6+ months</div>
+      </div>
+      <span class="badge badge-scheduled">Scheduled</span>
+    </div>
+    <div class="customer-details">
+      <div class="detail-item">Sends: <span>Sep 3, 2026</span></div>
+      <div class="detail-item">Channel: <span>SMS</span></div>
+      <div class="detail-item">Est. reach: <span>~130 customers</span></div>
+    </div>
+    <div class="action-row">
+      <button class="btn primary" onclick="showMsg('fall')">Preview message</button>
+      <button class="btn">Edit send date</button>
+    </div>
+    <div id="msg-fall"></div>
+  </div>
+
+  <div class="footer-note">
+    Demo built by <a href="mailto:john@sterne-works.ca">Sterne Works</a><br>
+    john@sterne-works.ca &nbsp;·&nbsp; Hamilton, ON
+  </div>
+
+</div>
+
+<script>
+  const msgs = {
+    maria: {
+      label: "Automated SMS — Maria Santos",
+      text: "Hi Maria, it's Akef at Arze Auto on King St. Your Honda Civic is due for an oil change — it's been about 6 months since your last visit. Give us a call at 905-561-0452 or reply to this message to book a time. We'll have you in and out quickly!",
+      meta: "Sends immediately via SMS · 905-xxx-xxxx"
+    },
+    dave: {
+      label: "Automated SMS — Dave Kowalski",
+      text: "Hi Dave, Akef here from Arze Auto. Spring is here — time to swap those winter tires back to your summer set. We have your summer tires stored and ready to go. Book anytime at 905-561-0452. Usually takes less than an hour!",
+      meta: "Sends immediately via SMS · 905-xxx-xxxx"
+    },
+    priya: {
+      label: "Automated email — Priya Nair (2 days after service)",
+      text: "Hi Priya, thank you for bringing your C300 in on Saturday — hope the brakes feel great. If you have 60 seconds, a Google review would mean a lot to us and helps other Hamilton drivers find a shop they can trust. Tap here to leave one: [Google Review Link]. Thanks again — Akef & the Arze team.",
+      meta: "Sends via email 2 days after service completion"
+    },
+    campaign: {
+      label: "Campaign preview — Summer tire swap (May 1)",
+      text: "Hi [Name], it's Akef at Arze Auto. Summer's coming — time to get your winter tires swapped out! We have your summer tires stored here and ready to go. Book your swap at 905-561-0452 before our May slots fill up. See you soon!",
+      meta: "Goes to 41 customers with stored tires · SMS + email · May 1, 2026"
+    },
+    fall: {
+      label: "Campaign preview — Fall oil change (Sep 3)",
+      text: "Hi [Name], Akef here from Arze Auto on King St. It's been a while — just checking in to see if your car is due for an oil change or any seasonal maintenance before winter. Give us a call at 905-561-0452 or stop by anytime. Always good to see familiar faces!",
+      meta: "Goes to ~130 customers not seen in 6+ months · SMS · Sep 3, 2026"
+    }
+  };
+
+  const shown = {};
+
+  function showMsg(key) {
+    const id = 'msg-' + key;
+    const el = document.getElementById(id);
+    if (shown[key]) {
+      el.innerHTML = '';
+      shown[key] = false;
+      return;
+    }
+    const m = msgs[key];
+    el.innerHTML = `
+      <div class="msg-preview">
+        <div class="msg-label">${m.label}</div>
+        <div class="msg-text">${m.text}</div>
+        <div class="msg-meta">${m.meta}</div>
+      </div>`;
+    shown[key] = true;
+  }
+</script>
+</body>
+</html>
